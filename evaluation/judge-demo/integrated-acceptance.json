@@ -1,0 +1,68 @@
+{
+  "mode": "real OCR / mocked upstream",
+  "commit": "c094f975c41003b55bc74db3ec3da7af57ae288a",
+  "dirty": false,
+  "coldStart": {
+    "helperPrebuiltBefore": false,
+    "helperBuiltByFirstRequest": true,
+    "firstPhotoRequestEndToEndMs": 24617,
+    "helperPreparationCapMs": 30000,
+    "warmupIncludedInPreparation": true,
+    "ocrCapMs": 15000,
+    "note": "First browser photo request in a checkout with no prebuilt helper. End-to-end from upload confirmation to the rendered checked deadline: includes helper preparation (compile plus a bounded first-run OCR warm-up, 30 s cap), the separate 15 s OCR cap, mocked upstream, and rendering. Excluded from warm outcome timings."
+  },
+  "physicalPhone": false,
+  "screenReader": false,
+  "outcomes": [
+    {
+      "mode": "real OCR / mocked upstream",
+      "fixture": "full-denial",
+      "device": "emulated Chromium 1280×900",
+      "elapsedMs": 273,
+      "outcome": "deadline box aligned; contact match",
+      "model": "judge-acceptance-mocked-upstream"
+    },
+    {
+      "mode": "real OCR / mocked upstream",
+      "fixture": "payment-demand",
+      "device": "emulated Chromium 1280×900",
+      "elapsedMs": 238,
+      "outcome": "printed phone boxed; mismatch",
+      "model": "judge-acceptance-mocked-upstream"
+    },
+    {
+      "mode": "real OCR / mocked upstream",
+      "fixture": "cropped-denial",
+      "device": "emulated Chromium 1280×900",
+      "elapsedMs": null,
+      "outcome": "refused; full-page retake",
+      "model": "judge-acceptance-mocked-upstream"
+    },
+    {
+      "mode": "real OCR / mocked upstream",
+      "fixture": "full-denial",
+      "device": "emulated Chromium 390×844",
+      "elapsedMs": 299,
+      "outcome": "deadline box aligned; contact match",
+      "model": "judge-acceptance-mocked-upstream"
+    },
+    {
+      "mode": "real OCR / mocked upstream",
+      "fixture": "payment-demand",
+      "device": "emulated Chromium 390×844",
+      "elapsedMs": 249,
+      "outcome": "printed phone boxed; mismatch",
+      "model": "judge-acceptance-mocked-upstream"
+    },
+    {
+      "mode": "real OCR / mocked upstream",
+      "fixture": "cropped-denial",
+      "device": "emulated Chromium 390×844",
+      "elapsedMs": null,
+      "outcome": "refused; full-page retake",
+      "model": "judge-acceptance-mocked-upstream"
+    }
+  ],
+  "abort": "pass",
+  "explicitPlayback": "pass"
+}

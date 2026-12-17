@@ -1,0 +1,70 @@
+{
+  "issue": 2,
+  "generated_at": "2026-12-15T20:40:26.855Z",
+  "mode": "live",
+  "evidence_label": "live",
+  "fixture_id": "en-insurance-denial-clean",
+  "model_requested": "auto",
+  "routed_model": "deepseek-v4p1-flash-1214-ultrafast",
+  "trace_id": "chatcmpl-bc4cbaf7",
+  "latency_ms": 3301,
+  "usage": {
+    "completion_tokens": 1764,
+    "prompt_tokens": 803,
+    "total_tokens": 2567,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1234
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "cost": 0.002947125,
+    "cost_details": {
+      "uncached_input": 0.00030112499999999996,
+      "cache_read": 0,
+      "cache_write": 0,
+      "output": 0.002646
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "routed_model": "deepseek-v4p1-flash-1214-ultrafast",
+      "trace_id": "chatcmpl-bc4cbaf7",
+      "latency_ms": 3301,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 1764,
+        "prompt_tokens": 803,
+        "total_tokens": 2567,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1234
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": 0.002947125,
+        "cost_details": {
+          "uncached_input": 0.00030112499999999996,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0.002646
+        }
+      },
+      "outcome": "ok"
+    }
+  ],
+  "retries": 0,
+  "validation": {
+    "schema_ok": true,
+    "accepted": true,
+    "issues": []
+  },
+  "document_sha256": "59ebfa1fbe5e5bdc5195409880a746a3b7037c52cf7c448a3582e44cc0ef854b",
+  "response_text": "{\n\"document_type\": \"Claim denial letter\",\n\"summary_plain_language\": \"This letter says Meridian Benefit Insurance Co. will not pay a $412.00 physiotherapy claim because the treatment dates are outside the covered benefit period. You can appeal in writing, but the appeal must be received by January 14, 2027. Do not send payment because the amount has not been billed to you.\",\n\"urgency\": \"act_now\",\n\"deadline\": {\n\"date\": \"2027-01-14\",\n\"evidence\": \"Any appeal must be received in writing by January 14, 2027.\",\n\"confidence\": \"high\"\n},\n\"amounts\": [\n{\n\"label\": \"Requested amount not approved\",\n\"value\": \"$412.00\",\n\"evidence\": \"we are unable to approve payment of the requested amount of $412.00.\",\n\"confidence\": \"high\"\n}\n],\n\"sender\": {\n\"name\": \"Meridian Benefit Insurance Co.\",\n\"evidence\": \"MERIDIAN BENEFIT INSURANCE CO.\"\n},\n\"required_actions\": [\n{\n\"text\": \"If you want to challenge the denial, send a written appeal that is received by January 14, 2027.\",\n\"evidence\": \"Any appeal must be received in writing by January 14, 2027.\"\n}\n],\n\"things_not_to_do\": [\n\"Do not send payment.\",\n\"Do not wait until after January 14, 2027 to appeal.\"\n],\n\"consequence_if_ignored\": \"The claim will be closed and a late appeal will not be considered.\",\n\"warning_signs\": [\n\"The document is marked as a synthetic fixture and not a real document.\",\n\"No mailing address or submission method is given for the written appeal.\"\n],\n\"questions_for_a_human\": [\n\"What address or method should be used to submit the written appeal?\",\n\"Do the treatment dates really fall outside the covered benefit period under Section 12.4(b)?\",\n\"Can the appeal be sent by fax or email, or must it be mailed?\"\n],\n\"uncertainties\": [\n{\n\"text\": \"The letter does not give an address or method for submitting the written appeal.\",\n\"suggestion\": \"Call the Claims Department at (800) 555-0142 to confirm where and how to send the appeal.\"\n},\n{\n\"text\": \"The document is labeled a synthetic fixture, so it is not a real insurance notice.\",\n\"suggestion\": \"Do not rely on it as a real claim decision; use it only as a test document.\"\n}\n],\n\"failure_state\": \"none\"\n}",
+  "limitations": [
+    "Synthetic fixture only; one run proves the path, not quality across documents.",
+    "Cost comes from the API usage.cost field when present; it is not extrapolated.",
+    "Routed model under model=auto can vary between runs."
+  ]
+}

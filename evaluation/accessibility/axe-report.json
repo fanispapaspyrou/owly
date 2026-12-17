@@ -1,0 +1,165 @@
+{
+  "issue": 26,
+  "date": "2026-12-15",
+  "tool": "axe-core 4.14.1 (in-page, dev build)",
+  "browser": "Chrome 158, macOS",
+  "viewport": "1512x684",
+  "rule_tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "before": [
+    {
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": "footer link; active 'Show in letter' chip",
+      "cause": "accent #006bff used as text is ~4.3:1 on the canvas and soft-blue chip (below 4.5:1)",
+      "fix": "new --accent-text #0058d6 for text uses; #006bff kept for fills, focus, underline"
+    },
+    {
+      "rule": "scrollable-region-focusable",
+      "impact": "serious",
+      "target": ".viewer-canvas (original letter pane)",
+      "cause": "scrollable region not reachable by keyboard",
+      "fix": "tabIndex=0, role=region, aria-label on the letter pane"
+    }
+  ],
+  "after": [
+    {
+      "view": "intake",
+      "violations": 0,
+      "passes": 38,
+      "incomplete": 0
+    },
+    {
+      "view": "card: clean insurance",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": 1
+    },
+    {
+      "view": "card: evidence highlighted",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": 1
+    },
+    {
+      "view": "workflow form open",
+      "violations": 0,
+      "passes": 46,
+      "incomplete": 1
+    },
+    {
+      "view": "card: Greek",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": 1
+    },
+    {
+      "view": "failure: cropped",
+      "violations": 0,
+      "passes": 36,
+      "incomplete": 0
+    },
+    {
+      "view": "hostile letter",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": 1
+    },
+    {
+      "view": "intake [high contrast]",
+      "violations": 0,
+      "passes": 38,
+      "incomplete": 0
+    },
+    {
+      "view": "card: clean insurance [high contrast]",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": 1
+    },
+    {
+      "view": "card: evidence highlighted [high contrast]",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": 1
+    },
+    {
+      "view": "workflow form open [high contrast]",
+      "violations": 0,
+      "passes": 46,
+      "incomplete": 1
+    },
+    {
+      "view": "card: Greek [high contrast]",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": 1
+    },
+    {
+      "view": "failure: cropped [high contrast]",
+      "violations": 0,
+      "passes": 36,
+      "incomplete": 0
+    },
+    {
+      "view": "hostile letter [high contrast]",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": 1
+    },
+    {
+      "view": "intake [large text]",
+      "violations": 0,
+      "passes": 38,
+      "incomplete": 0
+    },
+    {
+      "view": "card: clean insurance [large text]",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": 1
+    },
+    {
+      "view": "card: evidence highlighted [large text]",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": 1
+    },
+    {
+      "view": "workflow form open [large text]",
+      "violations": 0,
+      "passes": 46,
+      "incomplete": 1
+    },
+    {
+      "view": "card: Greek [large text]",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": 1
+    },
+    {
+      "view": "failure: cropped [large text]",
+      "violations": 0,
+      "passes": 36,
+      "incomplete": 0
+    },
+    {
+      "view": "hostile letter [large text]",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": 1
+    }
+  ],
+  "incomplete_note": "The 1 'incomplete' item on card views is color-contrast on letter text spans whose background axe cannot determine (overlapping highlight layers). Manually checked: letter text is #1c1917 on #ffffff paper (~17:1).",
+  "limits": [
+    "Automated checks find roughly a third of WCAG issues; this is not a conformance claim.",
+    "Not a screen-reader test (issue #27).",
+    "Mobile viewport not audited by axe; checked visually at 390px for horizontal overflow (none)."
+  ]
+}

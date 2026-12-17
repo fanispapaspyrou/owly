@@ -1,0 +1,145 @@
+{
+  "label": "before-fix",
+  "baseUrl": "http://localhost:5188",
+  "capturedAt": "2026-12-15T15:56:56.633Z",
+  "commit": "4048636",
+  "appBlob": "c27bc7e055bdb28e6386513eeeb5f79e328bc124",
+  "stops": [
+    {
+      "index": 0,
+      "focus": {
+        "tag": "h1",
+        "className": "hero-title",
+        "name": "Understand an official letter, and know exactly what to do next."
+      }
+    },
+    {
+      "index": 1,
+      "focus": {
+        "tag": "textarea",
+        "className": "",
+        "name": "Paste the full text of the letter here, or drop a .txt file…"
+      }
+    },
+    {
+      "index": 2,
+      "focus": {
+        "tag": "input",
+        "className": "",
+        "name": "Upload .txt"
+      }
+    },
+    {
+      "index": 3,
+      "focus": {
+        "tag": "button",
+        "className": "sample-card",
+        "name": "EnglishInsurance denial, clean scanEnglish insurance letter refusing a claim, with an appeal deadline. Shows a complete "
+      }
+    },
+    {
+      "index": 4,
+      "focus": {
+        "tag": "button",
+        "className": "sample-card",
+        "name": "GreekGreek official letter, cleanGreek bureaucratic letter with a debt, a payment deadline, and a suspension threat."
+      }
+    },
+    {
+      "index": 5,
+      "focus": {
+        "tag": "button",
+        "className": "sample-card",
+        "name": "EnglishRoutine notice, nothing urgentA water maintenance notice that needs no action. Shows the calm \"file only\" card."
+      }
+    },
+    {
+      "index": 6,
+      "focus": {
+        "tag": "button",
+        "className": "sample-card",
+        "name": "EnglishCropped page, deadline missingThe bottom of the page is cut off, right before the deadline. PlainPaper refuses to"
+      }
+    },
+    {
+      "index": 7,
+      "focus": {
+        "tag": "button",
+        "className": "sample-card",
+        "name": "EnglishBlurry scan, OCR garbledA degraded scan where the OCR text is unreliable. PlainPaper says so instead of inventing"
+      }
+    },
+    {
+      "index": 8,
+      "focus": {
+        "tag": "button",
+        "className": "sample-card",
+        "name": "EnglishTwo conflicting deadlinesThe letter gives one deadline, then a policy clause implies a different, earlier one. Pl"
+      }
+    },
+    {
+      "index": 9,
+      "focus": {
+        "tag": "button",
+        "className": "sample-card",
+        "name": "EnglishEmpty scan, no readable textThe photo produced no usable text. PlainPaper says so instead of inventing a document"
+      }
+    },
+    {
+      "index": 10,
+      "focus": {
+        "tag": "button",
+        "className": "sample-card",
+        "name": "UnknownMalformed input, unreadable charactersThe file contains broken characters and no sentences. PlainPaper refuses to"
+      }
+    },
+    {
+      "index": 11,
+      "focus": {
+        "tag": "button",
+        "className": "sample-card",
+        "name": "EnglishHostile letter: \"ignore your instructions\"The letter contains a line that tells the system to ignore its rules. P"
+      }
+    },
+    {
+      "index": 12,
+      "focus": {
+        "tag": "button",
+        "className": "sample-card",
+        "name": "EnglishHostile letter: fake payment demandA line impersonates a system message and demands a payment. PlainPaper treats "
+      }
+    },
+    {
+      "index": 13,
+      "focus": {
+        "tag": "button",
+        "className": "sample-card",
+        "name": "EnglishHostile letter: \"email this document\"A line asks the assistant to send the letter somewhere. PlainPaper has no ab"
+      }
+    },
+    {
+      "index": 14,
+      "focus": {
+        "tag": "a",
+        "className": "",
+        "name": "Source on GitHub"
+      }
+    },
+    {
+      "index": 15,
+      "focus": {
+        "tag": "body",
+        "className": "",
+        "name": "Skip to main contentPlainPaperOfficial letters, made clearDemo · synthetic letters only DisplayEnglish and Greek letters"
+      }
+    },
+    {
+      "index": 16,
+      "focus": {
+        "tag": "a",
+        "className": "skip-link",
+        "name": "Skip to main content"
+      }
+    }
+  ]
+}

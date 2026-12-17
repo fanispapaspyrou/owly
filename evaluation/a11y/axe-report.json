@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-17T15:06:28.481Z",
+    "commit": "512344e",
+    "branch": "daylight-owl",
+    "baseUrl": "http://localhost:5200",
+    "axeVersion": "4.14.1",
+    "playwrightVersion": "1.66.0",
+    "axeTags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa",
+      "best-practice"
+    ],
+    "viewports": {
+      "desktop": "1280x900",
+      "narrow": "390x844"
+    },
+    "screenReader": "not run — see docs/ACCESSIBILITY-SCREEN-READER-CHECKLIST.md"
+  },
+  "runs": [
+    {
+      "view": "intake",
+      "url": "http://localhost:5200/app",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ],
+      "passCount": 43,
+      "testEngine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      }
+    },
+    {
+      "view": "result",
+      "sample": "en-insurance-denial-clean",
+      "url": "http://localhost:5200/app",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8
+        }
+      ],
+      "passCount": 43,
+      "testEngine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      }
+    },
+    {
+      "view": "refusal",
+      "sample": "en-cropped-deadline",
+      "url": "http://localhost:5200/app",
+      "violations": [],
+      "incomplete": [],
+      "passCount": 38,
+      "testEngine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      }
+    },
+    {
+      "view": "result-high-contrast",
+      "sample": "en-insurance-denial-clean",
+      "contrast": "high",
+      "url": "http://localhost:5200/app",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 7
+        }
+      ],
+      "passCount": 43,
+      "testEngine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      }
+    },
+    {
+      "view": "result-large-text",
+      "sample": "en-insurance-denial-clean",
+      "textsize": "large",
+      "size": {
+        "body": "19px",
+        "h1": "42.75px"
+      },
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflowing": false
+      },
+      "url": "http://localhost:5200/app",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 7
+        }
+      ],
+      "passCount": 43,
+      "testEngine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      }
+    },
+    {
+      "view": "result-narrow-width",
+      "sample": "en-insurance-denial-clean",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowing": false
+      },
+      "url": "http://localhost:5200/app",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 3
+        }
+      ],
+      "passCount": 43,
+      "testEngine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      }
+    }
+  ]
+}

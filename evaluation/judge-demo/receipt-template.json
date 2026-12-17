@@ -1,0 +1,25 @@
+{
+  "schema": "plainpaper.judge-receipt/v1",
+  "note": "One entry per real rehearsal run. Label mock/emulated runs as such. Do not claim physical-device or screen-reader verification unless a person actually performed it. Never paste real personal data, secrets, or full letter text into a receipt.",
+  "runs": [
+    {
+      "run_id": "YYYY-MM-DD-01",
+      "date": "YYYY-MM-DD",
+      "device": "phone or desktop — model, OS, browser (e.g. iPhone 15 / iOS 18 / Safari)",
+      "physical_device": false,
+      "screen_reader": false,
+      "fixture": "full-denial | payment-demand | cropped-denial",
+      "fixture_file": "synthetic filename used (Agent 2's posted fixture set)",
+      "mode": "live-ai | sample-playback | mock",
+      "routed_model": null,
+      "origin_upstream_latency_ms": null,
+      "elapsed_first_fact_ms": null,
+      "elapsed_final_card_ms": null,
+      "elapsed_display": "exact elapsed text shown in the UI",
+      "outcome": "card | match | mismatch | refusal",
+      "highlight_mapped": false,
+      "retry_or_refusal": "what the app asked for (retake / full page / sample offer) or empty",
+      "notes": ""
+    }
+  ]
+}

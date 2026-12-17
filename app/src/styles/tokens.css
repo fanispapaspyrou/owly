@@ -1,0 +1,196 @@
+/* Owly design tokens: "Daylight Owl" (2026-12-17).
+   A white owl over a morning sky: a pale painted sky behind everything
+   (DaylightSky), white paper and white app windows on it, ink-blue text.
+   The accents are few and earned: highlighter yellow for evidence only,
+   crimson for traps only, silver for the plain-model baseline.
+   Two faces: Instrument Serif for headlines, Geist for the interface, a book
+   serif for the letter itself, Geist Mono only for verified digits.
+   Status colours mark state only; every status pairs an icon and a word.
+   Themes: default daylight; [data-contrast='high'] on <html>; text scale via
+   [data-textsize='large'] (all sizes are rem, so the whole UI scales).
+   Reading text never drops below 16px. */
+
+:root {
+  color-scheme: light;
+
+  /* Type: interface sans + letter serif (system serif, no download). */
+  --font-sans: 'Geist Variable', Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'New York', ui-serif, Charter, 'Bitstream Charter', Georgia, 'Times New Roman', serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  /* Display: view headlines and the landing page. */
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+
+  /* Aegean ink: text and primary actions on the daylight sky. */
+  --ink: #0d1626;
+  --silver: #c3cad4;
+
+  --root-size: 16px;
+  --text-xs: 0.75rem;    /* 12 — tags only */
+  --text-sm: 0.875rem;   /* 14 — labels, buttons, captions */
+  --text-base: 1rem;     /* 16 — body */
+  --text-md: 1.0625rem;  /* 17 — lead body, letter text */
+  --text-lg: 1.1875rem;  /* 19 */
+  --text-xl: 1.375rem;   /* 22 */
+  --text-2xl: 1.75rem;   /* 28 */
+  --text-3xl: 2.25rem;   /* 36 — verdict headline */
+  --text-4xl: clamp(2.5rem, 1.6rem + 3.2vw, 3.75rem); /* intake headline */
+
+  /* Space (4px grid) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* Marble neutrals, cool. text-3 keeps ≥ 5.5:1 on canvas and white. */
+  --canvas: #f4f7fb;
+  --surface: #ffffff;
+  --surface-sunken: #f7f9fc;
+  --surface-hover: #eef2f7;
+  --border: #e2e7ee;
+  --border-strong: #c9d1dc;
+  --text: #0d1626;
+  --text-2: #354052;
+  --text-3: #586273;
+
+  /* Ink: primary actions, focus, links, selection. */
+  --brand: #0d1626;
+  --brand-hover: #26324a;
+  --brand-soft: #eef2f7;
+  --brand-border: #c9d1dc;
+  --on-brand: #ffffff;
+
+  /* The one accent: highlighter yellow. Evidence only. */
+  --highlight: #ffd43b;
+
+  /* Aliases used by components */
+  --accent: var(--brand);
+  --accent-hover: var(--brand-hover);
+  --accent-text: var(--brand);
+  --accent-soft: var(--brand-soft);
+  --accent-border: var(--brand-border);
+
+  --primary: var(--brand);
+  --primary-hover: var(--brand-hover);
+  --on-primary: var(--on-brand);
+
+  /* Status: icons and short status text; tinted fills only for safety alerts. */
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --danger-border: #f6cdc8;
+  --warning: #8a5300;
+  --warning-soft: #fff8e6;
+  --warning-border: #f1dca6;
+  --info: var(--brand);
+  --info-soft: var(--brand-soft);
+  --info-border: var(--brand-border);
+  --success: #0b6b40;
+  --success-soft: #eff8f2;
+  --success-border: #bfe2cd;
+  --live: #12a150;
+  --neutral: #354052;
+  --neutral-soft: #eef2f7;
+  --neutral-border: #e2e7ee;
+
+  /* Evidence: highlighter marks in the letter. */
+  --mark: rgba(255, 212, 59, 0.3);
+  --mark-line: #d4a106;
+  --mark-active: var(--highlight);
+  --mark-active-line: #b98a00;
+  --mark-active-text: #0d1626;
+
+  /* Elevation: hairline shadow; soft lift for overlays; real paper for the letter. */
+  --shadow-xs: 0 1px 2px rgba(13, 22, 38, 0.05);
+  --shadow-sm: 0 1px 2px rgba(13, 22, 38, 0.05), 0 4px 12px -4px rgba(13, 22, 38, 0.08);
+  --shadow-md: 0 24px 48px -16px rgba(31, 63, 112, 0.22), 0 2px 6px -2px rgba(13, 22, 38, 0.06);
+  --shadow-paper: 0 1px 1px rgba(13, 22, 38, 0.04), 0 18px 40px -18px rgba(31, 63, 112, 0.3);
+
+  --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--brand);
+
+  /* Motion: quiet. This is a trust tool. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --dur-draw: 520ms;
+
+  --header-h: 3.75rem;
+  --strip-h: 3rem;
+  --highlight-soft: rgba(255, 212, 59, 0.22);
+  --desk: #edf1f6;
+  --strip-bg: #0d1626;
+  --strip-text: #f4f7fb;
+  --strip-muted: #b4bfcf;
+  --dur-zoom: 640ms;
+  --page-max: 78rem;
+}
+
+[data-textsize='large'] {
+  --root-size: 19px;
+}
+
+/* High contrast: pure black/white, every pair above 7:1, borders visible. */
+[data-contrast='high'] {
+  color-scheme: dark;
+  --canvas: #000000;
+  --surface: #0b0b0c;
+  --surface-sunken: #000000;
+  --surface-hover: #1c1c1f;
+  --border: #a1a1aa;
+  --border-strong: #ffffff;
+  --text: #ffffff;
+  --text-2: #f4f4f5;
+  --text-3: #e4e4e7;
+
+  --brand: #a8bcff;
+  --brand-hover: #c8d4ff;
+  --brand-soft: #0e1a4a;
+  --brand-border: #a8bcff;
+  --on-brand: #000000;
+
+  --primary: #ffffff;
+  --primary-hover: #e4e4e7;
+  --on-primary: #000000;
+
+  --danger: #ffb4ab;
+  --danger-soft: #2a0705;
+  --danger-border: #ffb4ab;
+  --warning: #ffd88a;
+  --warning-soft: #261a00;
+  --warning-border: #ffd88a;
+  --success: #8ff0b4;
+  --success-soft: #00210f;
+  --success-border: #8ff0b4;
+  --neutral: #ffffff;
+  --neutral-soft: #1c1c1f;
+  --neutral-border: #a1a1aa;
+
+  --mark: rgba(255, 214, 0, 0.18);
+  --mark-line: #ffd600;
+  --mark-active: #ffd600;
+  --mark-active-line: #ffd600;
+  --mark-active-text: #000000;
+  --highlight: #ffd600;
+  --live: #8ff0b4;
+  --highlight-soft: rgba(255, 214, 0, 0.16);
+  --desk: #000000;
+  --strip-bg: #000000;
+  --strip-text: #ffffff;
+  --strip-muted: #e4e4e7;
+
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-paper: none;
+
+  --focus: 0 0 0 2px #000000, 0 0 0 4px #ffd600;
+}

@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-17T15:06:28.481Z",
+    "commit": "512344e",
+    "branch": "daylight-owl",
+    "baseUrl": "http://localhost:5200",
+    "axeVersion": "4.14.1",
+    "playwrightVersion": "1.66.0",
+    "axeTags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa",
+      "best-practice"
+    ],
+    "viewports": {
+      "desktop": "1280x900",
+      "narrow": "390x844"
+    },
+    "screenReader": "not run — see docs/ACCESSIBILITY-SCREEN-READER-CHECKLIST.md"
+  },
+  "keyboard": [
+    {
+      "step": "load",
+      "focus": {
+        "tag": "body",
+        "role": null,
+        "type": null,
+        "name": "Skip to main contentPlainPaperReady1Vet the noticeNotice2Check receiptsReceipts3Review the replyReplyNew check DisplayDrop or paste the noticeSee what it says, what to do and by when, then check your ",
+        "className": "",
+        "disabled": false,
+        "pressed": null,
+        "expanded": null,
+        "heading": false
+      }
+    },
+    {
+      "step": "first-tab",
+      "focus": {
+        "tag": "a",
+        "role": null,
+        "type": null,
+        "name": "Skip to main content",
+        "className": "skip-link",
+        "disabled": false,
+        "pressed": null,
+        "expanded": null,
+        "heading": false
+      },
+      "pass": true,
+      "expect": "skip link is first"
+    },
+    {
+      "step": "brand-reached",
+      "focus": {
+        "tag": "a",
+        "role": null,
+        "type": null,
+        "name": "PlainPaper",
+        "className": "brand",
+        "disabled": false,
+        "pressed": null,
+        "expanded": null,
+        "heading": false
+      }
+    },
+    {
+      "step": "display-reached",
+      "focus": {
+        "tag": "button",
+        "role": null,
+        "type": "button",
+        "name": "1Vet the noticeNotice",
+        "className": "step-btn",
+        "disabled": false,
+        "pressed": null,
+        "expanded": null,
+        "heading": false
+      }
+    },
+    {
+      "step": "sample-drawer-reached",
+      "steps": 6,
+      "focus": {
+        "tag": "button",
+        "role": null,
+        "type": "button",
+        "name": "Try a sample letter",
+        "className": "drawer-link",
+        "disabled": false,
+        "pressed": null,
+        "expanded": "false",
+        "heading": false
+      }
+    },
+    {
+      "step": "sample-reached",
+      "steps": 2,
+      "focus": {
+        "tag": "button",
+        "role": null,
+        "type": "button",
+        "name": "Insurance denial, clean scanFull cardEN",
+        "className": "sample-card",
+        "disabled": false,
+        "pressed": null,
+        "expanded": null,
+        "heading": false
+      }
+    },
+    {
+      "step": "processing",
+      "focus": {
+        "tag": "h1",
+        "role": null,
+        "type": null,
+        "name": "Reading your letter",
+        "className": "processing-title",
+        "disabled": false,
+        "pressed": null,
+        "expanded": null,
+        "heading": true
+      },
+      "live": "Reading the notice"
+    },
+    {
+      "step": "result-heading-focused",
+      "focus": {
+        "tag": "h1",
+        "role": null,
+        "type": null,
+        "name": "Insurance claim decision (denial) from Meridian Benefit Insurance Co.",
+        "className": "verdict-title",
+        "disabled": false,
+        "pressed": null,
+        "expanded": null,
+        "heading": true
+      },
+      "headingText": "Insurance claim decision (denial) from Meridian Benefit Insurance Co.",
+      "pass": true
+    },
+    {
+      "step": "evidence-control-reached",
+      "steps": 1,
+      "focus": {
+        "tag": "button",
+        "role": null,
+        "type": "button",
+        "name": "Deadline14 January 2027In 28 days — Found in letter: the line that supports the deadline",
+        "className": "fact-row fact-btn",
+        "disabled": false,
+        "pressed": "false",
+        "expanded": null,
+        "heading": false
+      }
+    },
+    {
+      "step": "evidence-activated",
+      "pressed": "true",
+      "name": "Deadline14 January 2027In 28 days — Showing in letter: the line that supports the deadline",
+      "live": "Notice checked | Found in letter: “Any appeal must be received in writing by January 14, 2027.” — excerpt for the deadline.",
+      "activeMarks": 1,
+      "activeMarkText": "Any appeal must be received in writing by January 14, 2027.",
+      "pass": true
+    },
+    {
+      "step": "approval-reached",
+      "steps": 5,
+      "focus": {
+        "tag": "input",
+        "role": null,
+        "type": "checkbox",
+        "name": "I’ve read this card and want to share a summary of it.",
+        "className": "",
+        "disabled": false,
+        "pressed": null,
+        "expanded": null,
+        "heading": false
+      }
+    },
+    {
+      "step": "approval-checked",
+      "checked": true,
+      "pass": true
+    },
+    {
+      "step": "prepare-reached",
+      "steps": 1,
+      "focus": {
+        "tag": "button",
+        "role": null,
+        "type": "button",
+        "name": "Prepare summary",
+        "className": "btn btn--secondary",
+        "disabled": false,
+        "pressed": null,
+        "expanded": null,
+        "heading": false
+      },
+      "pass": true
+    },
+    {
+      "step": "summary-shown",
+      "visible": true,
+      "pass": true
+    },
+    {
+      "step": "restart-reached",
+      "steps": 8,
+      "focus": {
+        "tag": "button",
+        "role": null,
+        "type": "button",
+        "name": "New letter",
+        "className": "back-link",
+        "disabled": false,
+        "pressed": null,
+        "expanded": null,
+        "heading": false
+      }
+    },
+    {
+      "step": "restarted",
+      "focus": {
+        "tag": "h1",
+        "role": null,
+        "type": null,
+        "name": "Drop or paste the notice",
+        "className": "intake-title",
+        "disabled": false,
+        "pressed": null,
+        "expanded": null,
+        "heading": true
+      },
+      "pass": true
+    }
+  ],
+  "consoleErrors": []
+}

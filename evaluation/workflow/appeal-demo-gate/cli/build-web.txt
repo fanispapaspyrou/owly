@@ -1,0 +1,30 @@
+
+> plainpaper@0.1.0 build:web
+> npm --prefix src/web run build
+
+
+> plainpaper-web@0.1.0 build
+> tsc && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 51 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                       0.61 kB │ gzip:  0.38 kB
+dist/assets/inter-vietnamese-wght-normal-DhWuCktV.woff2              10.30 kB
+dist/assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2               11.33 kB
+dist/assets/source-serif-4-vietnamese-wght-normal-BsaNuasd.woff2     13.51 kB
+dist/assets/source-serif-4-cyrillic-ext-wght-normal-DHTKMUil.woff2   18.11 kB
+dist/assets/inter-cyrillic-wght-normal-2agz58b6.woff2                18.78 kB
+dist/assets/inter-greek-wght-normal-Cya7PFu9.woff2                   18.91 kB
+dist/assets/source-serif-4-greek-wght-normal-BpXpdlRW.woff2          20.18 kB
+dist/assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2            25.99 kB
+dist/assets/source-serif-4-cyrillic-wght-normal-B1g8a0vD.woff2       36.51 kB
+dist/assets/source-serif-4-latin-ext-wght-normal-BVZ5su8S.woff2      42.21 kB
+dist/assets/inter-latin-wght-normal-B-_oQOMI.woff2                   48.37 kB
+dist/assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2          50.94 kB
+dist/assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2               85.16 kB
+dist/assets/index-_tZvgOkk.css                                       30.04 kB │ gzip:  6.63 kB
+dist/assets/index-BW-2S3SF.js                                       297.73 kB │ gzip: 92.44 kB
+✓ built in 369ms

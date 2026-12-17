@@ -1,0 +1,65 @@
+/* Owly's pixel owl (components/design/OwlMascot.tsx). The SVG is one
+   unit per pixel, so px in transforms here are whole owl pixels, and every
+   animation moves in steps: nothing slides between pixels. */
+
+.owl-mascot {
+  display: inline-block;
+  vertical-align: middle;
+  --owl-x: 0;
+  --owl-y: 0;
+}
+.owl-mascot svg { display: block; overflow: visible; image-rendering: pixelated; }
+
+/* Eyes follow the pointer, one pixel at a time; states may take them over. */
+.owl-mascot .owl-pupil { transform: translate(calc(var(--owl-x) * 1px), calc(var(--owl-y) * 1px)); }
+
+/* Overlays are hidden until a state or the blink shows them. */
+.owl-mascot .owl-lid-closed,
+.owl-mascot .owl-lid-upper,
+.owl-mascot .owl-lid-lower { visibility: hidden; }
+
+/* Blink: two frames closed every few seconds. */
+.owl-mascot .owl-lid-closed { animation: owl-blink 5.4s steps(1, end) infinite; }
+@keyframes owl-blink {
+  0%, 94% { visibility: hidden; }
+  95%, 97% { visibility: visible; }
+  98%, 100% { visibility: hidden; }
+}
+
+/* Happy: lower lids up into a smiling squint. */
+.owl-mascot[data-happy] .owl-lid-lower { visibility: visible; }
+
+/* thinking: looks up and aside */
+.owl-mascot[data-state='thinking'] .owl-pupil { transform: translate(1px, -1px); }
+
+/* working: reads a line left to right, a pixel at a time */
+.owl-mascot[data-state='working'] .owl-pupil { animation: owl-read 1.8s steps(1, end) infinite; }
+@keyframes owl-read {
+  0% { transform: translate(-1px, 1px); }
+  33% { transform: translate(0, 1px); }
+  66% { transform: translate(1px, 1px); }
+}
+
+/* waiting: a slow one-pixel bob */
+.owl-mascot[data-state='waiting'] .owl-pose { animation: owl-bob 1.6s steps(1, end) infinite; }
+@keyframes owl-bob { 50% { transform: translateY(-1px); } }
+
+/* blocked: eyes narrowed from above */
+.owl-mascot[data-state='blocked'] .owl-lid-upper { visibility: visible; }
+.owl-mascot[data-state='blocked'] .owl-lid-closed { animation: none; }
+
+/* done: a two-pixel hop */
+.owl-mascot[data-state='done'] .owl-pose { animation: owl-hop 2.4s steps(1, end) infinite; }
+@keyframes owl-hop {
+  0% { transform: translateY(0); }
+  8% { transform: translateY(-1px); }
+  14% { transform: translateY(-2px); }
+  20% { transform: translateY(-1px); }
+  26%, 100% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owl-mascot .owl-lid-closed,
+  .owl-mascot .owl-pose,
+  .owl-mascot[data-state] .owl-pupil { animation: none; }
+}

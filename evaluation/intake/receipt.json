@@ -1,0 +1,94 @@
+{
+  "issue": 1,
+  "title": "Prove document intake and text extraction",
+  "generated_at": "2026-12-15T14:55:18.324Z",
+  "environment": {
+    "platform": "darwin",
+    "node": "v26.14.0",
+    "helper": "Swift PDFKit + Vision (macOS, standard frameworks only)",
+    "network_calls": false
+  },
+  "fixtures": {
+    "dir": "samples/generated",
+    "files": [
+      "/Users/dimos/dev/plainpaper/samples/generated/synthetic-insurance-letter.pdf",
+      "/Users/dimos/dev/plainpaper/samples/generated/synthetic-insurance-letter.png",
+      "/Users/dimos/dev/plainpaper/samples/generated/empty-scan.png"
+    ]
+  },
+  "checks": [
+    {
+      "name": "pasted text is accepted without network calls",
+      "pass": true,
+      "result": {
+        "ok": true,
+        "kind": "text",
+        "text": "SYNTHETIC FIXTURE — not a real document. The appeal must be received by January 14, 2027.",
+        "meta": {
+          "characters": 89,
+          "source": "pasted text"
+        }
+      }
+    },
+    {
+      "name": "PDF text extracted",
+      "pass": true,
+      "result": {
+        "ok": true,
+        "kind": "pdf",
+        "text": "SYNTHETIC FIXTURE — not a real document. All names, organizations, amounts, and\nidentifiers are fictional.\nMERIDIAN BENEFIT INSURANCE CO.\nClaims Department · P.O. Box 4190 · Springfield, IL\nJanuary 2, 2027\nClaim No. MB-2026-118734\nRE: Decision on your claim for physiotherapy expenses\nDear Ms. Whitfield,\nWe are unable to approve payment of the requested amount of $412.00.\nYOU HAVE THE RIGHT TO APPEAL. Any appeal must be received in writing by January 14,\n2027.\nSincerely,\nR. Alvarez\nClaims Adjuster, Meridian Benefit Insurance Co.",
+        "meta": {
+          "characters": 533,
+          "source": "/Users/dimos/dev/plainpaper/samples/generated/synthetic-insurance-letter.pdf"
+        }
+      }
+    },
+    {
+      "name": "image OCR extracted",
+      "pass": true,
+      "result": {
+        "ok": true,
+        "kind": "image",
+        "text": "SYNTHETIC FIXTURE — not a real document. All names, organizations, amounts, and\nidentifiers are fictional.\nMERIDIAN BENEFIT INSURANCE CO.\nClaims Department • P.O. Box 4190 • Springfield, IL\nJanuary 2, 2027\nClaim No. MB-2026-118734\nRE: Decision on your claim for physiotherapy expenses\nDear Ms. Whitfield,\nWe are unable to approve payment of the requested amount of $412.00.\nYOU HAVE THE RIGHT TO APPEAL. Any appeal must be received in writing by January 14,\n2027.\nSincerely,\nR. Alvarez\nClaims Adjuster, Meridian Benefit Insurance Co.",
+        "meta": {
+          "characters": 533,
+          "average_confidence": 1,
+          "source": "/Users/dimos/dev/plainpaper/samples/generated/synthetic-insurance-letter.png"
+        }
+      }
+    },
+    {
+      "name": "empty scan produces a typed failure",
+      "pass": true,
+      "result": {
+        "ok": false,
+        "failure": "ocr_empty",
+        "message": "No text was detected. The photo may be blank, too dark, or out of focus.",
+        "recovery": [
+          "Take a new photo that fills the frame with the page.",
+          "Try again in bright, even light."
+        ]
+      }
+    },
+    {
+      "name": "garbled OCR produces a typed failure",
+      "pass": true,
+      "result": {
+        "ok": false,
+        "failure": "garbled_text",
+        "message": "The text from this document is too distorted to read reliably. I will not guess the deadline or the amount from it.",
+        "recovery": [
+          "Take a new photo with the page flat, in good light, and the camera steady.",
+          "If the scan is all you have, ask a person to read the important lines with you."
+        ]
+      }
+    }
+  ],
+  "known_limitations": [
+    "The helper is macOS-only. On other platforms PDF/image intake is a typed tool_unavailable failure, not a silent fallback.",
+    "Vision OCR is good on clean synthetic scans; handwriting, rotated pages, and multi-column layouts are not proven.",
+    "Scanned PDFs with no text layer fail as empty_text and must go through the image path.",
+    "No confidence calibration against real-world degraded photos has been performed."
+  ],
+  "passed": true
+}

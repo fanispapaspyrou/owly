@@ -1,0 +1,205 @@
+/* Landing page ("Daylight Owl"): the parts Tailwind utilities don't say well.
+   Layout and spacing live in Landing.tsx as utilities; this file holds the
+   materials: the highlighter stroke, the owl perches, the
+   till and its paper, the border beam and the ribbon track.
+   Everything that moves is still under prefers-reduced-motion. */
+
+.lp { --lp-ease: cubic-bezier(0.23, 1, 0.32, 1); }
+.lp a { text-decoration: none; }
+.lp :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+
+/* ---------- Buttons and nav ---------- */
+
+.lp .btn-ink,
+.lp .btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 160ms var(--lp-ease), box-shadow 160ms var(--lp-ease), background-color 160ms var(--lp-ease);
+}
+.lp .btn-ink {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 20px -8px rgba(13, 22, 38, 0.55);
+}
+.lp .btn-ink:hover { background: #1c2940; color: #fff; transform: translateY(-1px); }
+.lp .btn-white {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px rgba(13, 22, 38, 0.1), 0 8px 20px -12px rgba(31, 63, 112, 0.4);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.lp .btn-white:hover { background: #fff; color: var(--ink); transform: translateY(-1px); }
+.lp :is(.btn-ink, .btn-white):active { transform: scale(0.97); }
+
+.lp .nav-link {
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  transition: background-color 140ms, color 140ms;
+}
+.lp .nav-link:hover { background: rgba(13, 22, 38, 0.05); color: var(--ink); }
+
+/* ---------- Hero ---------- */
+
+/* The highlighter, drawn once across "fine print". */
+.lp .marker::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: -0.02em;
+  right: -0.04em;
+  top: 0.2em;
+  bottom: 0.02em;
+  border-radius: 0.14em 0.22em 0.18em 0.12em;
+  background: linear-gradient(100deg, #ffe066, #ffd43b 60%, #ffcd1f);
+  transform-origin: left center;
+  transform: skewX(-6deg) scaleX(1);
+  animation: lp-draw 900ms 450ms var(--lp-ease) both;
+}
+@keyframes lp-draw { from { transform: skewX(-6deg) scaleX(0); } }
+
+/* The owl beside the headline and on its perches, bobbing gently. */
+.lp .hero-inline {
+  display: inline-block;
+  width: 0.78em !important;
+  height: 0.78em !important;
+  filter: drop-shadow(0 6px 0 rgba(31, 63, 112, 0.14));
+}
+.lp .hero-inline,
+.lp .perch { animation: lp-bob 3.2s steps(1, end) infinite; }
+.lp .perch { filter: drop-shadow(0 8px 0 rgba(31, 63, 112, 0.16)); }
+@media (max-width: 40rem) {
+  .lp .perch--window { width: 88px !important; height: 88px !important; top: -3.5rem !important; }
+}
+/* Pixel bob: whole steps, no rotation, so the pixels stay square. */
+@keyframes lp-bob { 0% { transform: translateY(0); } 25% { transform: translateY(-4px); } 50% { transform: translateY(-8px); } 75% { transform: translateY(-4px); } }
+
+/* The sample notice on paper; facts highlighted one after another. */
+.lp .paper-sheet { box-shadow: 0 1px 1px rgba(13, 22, 38, 0.04), 0 18px 40px -18px rgba(31, 63, 112, 0.35); }
+.lp .hl-line {
+  color: inherit;
+  padding: 0.02em 0.2em;
+  margin-left: -0.2em;
+  border-radius: 3px;
+  background: linear-gradient(100deg, #ffe066, #ffd43b) no-repeat left / 100% 100%;
+  animation: lp-hl 700ms calc(900ms + var(--d, 0) * 180ms) var(--lp-ease) both;
+}
+@keyframes lp-hl { from { background-size: 0% 100%; } }
+.lp .mono-num { white-space: nowrap; }
+
+/* ---------- Ribbons ---------- */
+
+.ribbon-track { animation: lp-ribbon linear infinite; }
+@keyframes lp-ribbon { to { transform: translateX(-50%); } }
+
+/* ---------- Border beam ---------- */
+
+@property --beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.beam {
+  padding: var(--beam-w, 1.5px);
+  background: conic-gradient(from var(--beam-angle), transparent 0 64%, #9fc8ee 78%, #ffd43b 88%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: lp-beam var(--beam-dur, 7s) linear infinite;
+}
+@keyframes lp-beam { to { --beam-angle: 360deg; } }
+
+/* ---------- Section frame: hairline sides, dots on the corners ---------- */
+
+.lp .frame::before,
+.lp .frame::after {
+  content: '';
+  position: absolute;
+  top: -4.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+  z-index: 2;
+}
+.lp .frame::before { left: -4.5px; }
+.lp .frame::after { right: -4.5px; }
+
+/* ---------- Receipts and the till ---------- */
+
+.lp .hl-chip { padding: 0.05em 0.3em; border-radius: 4px; background: var(--highlight); color: var(--ink); }
+.lp .digit-off { color: var(--danger); text-decoration: underline 2px; text-underline-offset: 4px; }
+.lp .pick[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--ink), 0 14px 28px -18px rgba(31, 63, 112, 0.6); }
+
+.lp .till {
+  background: linear-gradient(180deg, #2a3446, #0d1626);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 30px -14px rgba(13, 22, 38, 0.6);
+}
+.lp .till-slot { background: #02040a; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.12); }
+.lp .receipt-paper { transform-style: preserve-3d; will-change: transform; }
+.lp .receipt-tear {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 8px;
+  background:
+    linear-gradient(-45deg, transparent 6px, #fff 0) 0 0 / 12px 8px repeat-x,
+    linear-gradient(45deg, transparent 6px, #fff 0) 0 0 / 12px 8px repeat-x;
+}
+
+/* A rubber stamp, struck at an angle. */
+.lp .stamp {
+  position: absolute;
+  top: 7.5rem;
+  right: 1.25rem;
+  padding: 0.25rem 0.625rem;
+  background: rgba(255, 255, 255, 0.6);
+  border: 2.5px solid currentColor;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-9deg);
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  animation: lp-stamp 420ms 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.lp .stamp--match { color: #0b6b40; }
+.lp .stamp--conflict { color: var(--danger); }
+.lp .stamp--retake { color: #8a5300; }
+@keyframes lp-stamp { from { opacity: 0; transform: rotate(-9deg) scale(1.6); } }
+
+/* ---------- Footer ---------- */
+
+.lp .foot-col a { color: var(--text-2); }
+.lp .foot-col a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--highlight);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Reduced motion: everything at rest ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .lp .marker::before,
+  .lp .hl-line,
+  .lp .stamp,
+  .lp .hero-inline,
+  .lp .perch,
+  .ribbon-track,
+  .beam { animation: none; }
+}

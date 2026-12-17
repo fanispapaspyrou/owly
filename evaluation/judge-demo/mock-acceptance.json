@@ -1,0 +1,248 @@
+{
+  "historical": true,
+  "schema": "plainpaper.judge-acceptance/v1",
+  "generatedAt": "2026-12-16T14:00:57.687Z",
+  "mode": "mock — emulated Chromium, mocked upstream calls, synthetic documents",
+  "physicalDevice": false,
+  "screenReader": false,
+  "baseUrl": "http://127.0.0.1:5188/",
+  "branch": "feat/judge-viewer-integration",
+  "commit": "5313c67",
+  "axeTags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "viewports": {
+    "desktop": "1280x900",
+    "phone": "390x844"
+  },
+  "note": "Historical viewer-only run, not evidence for the integrated build. Emulated Chromium against dev-only mocks. Not a physical phone/desktop run and not a screen-reader pass.",
+  "summary": {
+    "total": 35,
+    "passed": 35,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "denial: card, Found in letter label, no trust badge or model confidence",
+      "pass": true,
+      "detail": {
+        "origin": "Live AI reading · mock-routed-model · upstream 0.8 s · $0.00021"
+      }
+    },
+    {
+      "name": "denial: end-to-end elapsed is separate and single when facts+contact render together",
+      "pass": true,
+      "detail": {
+        "elapsed": "Result in <0.1 s from photo acceptance",
+        "origin": "Live AI reading · mock-routed-model · upstream 0.8 s · $0.00021"
+      }
+    },
+    {
+      "name": "denial: appeal workflow is out of the photo judge path",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "denial: keyboard activation keeps focus, announces excerpt, draws box and pans/zooms",
+      "pass": true,
+      "detail": {
+        "steps": 2,
+        "boxes": 1,
+        "transform": "matrix(2.48687, 0, 0, 2.48687, -165.855, -211.408)",
+        "live": "Highlighted on the photo: “Any appeal must be received in writing by January 14, 2027.” — the line that supports the deadline."
+      }
+    },
+    {
+      "name": "denial: text viewer still highlights the verified span",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "denial: contact number maps to its printed line",
+      "pass": true,
+      "detail": {
+        "steps": 11
+      }
+    },
+    {
+      "name": "denial: axe has zero violations on the photo result",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "denial: high contrast keeps non-color cues and zero axe violations",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "denial: large text scales, keeps box visible, and has no horizontal overflow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "denial: reduced motion makes pan/zoom and mark animation instant",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "denial: restart clears result, photo URL, highlight, and timer",
+      "pass": true,
+      "detail": {
+        "revoked": 1
+      }
+    },
+    {
+      "name": "stale: cropped denial after restart shows no deadline, no stale highlight, asks for full page",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "stale: refusal source toggle still works",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "stale: a new photo result starts with no prior highlight or box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "stale: late response after leaving processing does not repopulate",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "payment: mismatch shows both numbers side by side with safe copy",
+      "pass": true,
+      "detail": {
+        "status": "mismatch"
+      }
+    },
+    {
+      "name": "payment: tapping the printed number highlights its line on the photo",
+      "pass": true,
+      "detail": {
+        "steps": 4
+      }
+    },
+    {
+      "name": "payment: axe has zero violations",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "invalid-geometry: no box, verified text fallback, focus retained",
+      "pass": true,
+      "detail": {
+        "steps": 2
+      }
+    },
+    {
+      "name": "ambiguous-geometry: no box, verified text fallback, focus retained",
+      "pass": true,
+      "detail": {
+        "steps": 2
+      }
+    },
+    {
+      "name": "missing-geometry: no box, verified text fallback, focus retained",
+      "pass": true,
+      "detail": {
+        "steps": 2
+      }
+    },
+    {
+      "name": "ambiguous-span: withheld span shows Couldn't confirm and draws no box",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "contact not checked: safe copy, no green light, reference provenance present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "live failure: explicitly offers sample playback and never switches automatically",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "live failure: choosing the sample labels it Sample playback and keeps workflow flow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "timing: delayed contact shows first-fact and final-card times separately",
+      "pass": true,
+      "detail": {
+        "elapsed": "First fact <0.1 s · Final card 0.6 s from photo acceptance"
+      }
+    },
+    {
+      "name": "desktop: denial path fits, activates, and draws a visible box",
+      "pass": true,
+      "detail": {
+        "viewport": "1280x900",
+        "frame": {
+          "x": 789,
+          "y": 253.1875,
+          "width": 446,
+          "height": 535.1875
+        }
+      }
+    },
+    {
+      "name": "desktop: payment mismatch path fits",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "desktop: cropped path fits and shows no deadline",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "desktop: axe has zero violations on denial",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "phone: denial path fits, activates, and draws a visible box",
+      "pass": true,
+      "detail": {
+        "viewport": "390x844",
+        "frame": {
+          "x": 21,
+          "y": 517.234375,
+          "width": 348,
+          "height": 417.59375
+        }
+      }
+    },
+    {
+      "name": "phone: payment mismatch path fits",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "phone: cropped path fits and shows no deadline",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "phone: axe has zero violations on denial",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "no console/page errors",
+      "pass": true,
+      "detail": null
+    }
+  ]
+}

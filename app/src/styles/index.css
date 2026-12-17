@@ -1,0 +1,44 @@
+/* One CSS entry, in cascade layers so Tailwind utilities (used by the
+   landing page and its UI primitives) win over the app's
+   hand-written CSS, and the hand-written CSS keeps its own order.
+   Tailwind's preflight is left out on purpose: base.css is the reset. */
+
+@layer theme, legacy, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+
+@import './tokens.css' layer(legacy);
+@import './base.css' layer(legacy);
+@import './app.css' layer(legacy);
+@import './v2.css' layer(legacy);
+@import './case.css' layer(legacy);
+@import './triage.css' layer(legacy);
+@import '../workspace.css' layer(legacy);
+@import '../landing.css' layer(legacy);
+
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* Daylight palette for utilities: Aegean ink, marble, silver, highlighter. */
+@theme {
+  --color-ink: #0d1626;
+  --color-ink-2: #354052;
+  --color-ink-3: #586273;
+  --color-marble: #f7f5f0;
+  --color-cloud: #fbfcfe;
+  --color-sky-50: #f1f7fd;
+  --color-sky-100: #e2effb;
+  --color-sky-200: #c7e0f6;
+  --color-sky-300: #9fc8ee;
+  --color-aegean: #1f5fbf;
+  --color-silver-100: #eef0f3;
+  --color-silver-200: #dde1e7;
+  --color-silver-300: #c3cad4;
+  --color-silver-500: #8a94a3;
+  --color-hl: #ffd43b;
+  --color-hl-soft: #fff3c4;
+  --color-crimson: #b42318;
+  --color-crimson-soft: #fdecea;
+  --color-olive: #4f6b2c;
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-paper: 'Iowan Old Style', 'New York', ui-serif, Charter, Georgia, serif;
+}

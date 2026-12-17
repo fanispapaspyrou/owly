@@ -1,0 +1,86 @@
+2026-12-15T15:48:14.976Z Chromium 159.0.8154.6 · http://127.0.0.1:43828 · keyboard: Tab, Enter, Space, text
+
+2026-12-15T15:48:15.002Z [BROWSER] clean-1
+  Tab ×3 → Insurance denial, clean scan
+  Enter → action card: Verified · 6/6 facts
+  Tab ×8 → Start guided draft
+  Tab ×2 → approve this value for “Claim number”
+  Tab ×2 → approve this value for “Deadline for this appeal”
+  Tab ×1 → Why you disagree
+  Tab ×1 → Approve reason
+  Tab ×3 → Approve whole draft
+  Tab ×1 → Check my draft
+  Enter → Your draft is ready — PlainPaper stops here: The draft is ready. PlainPaper stops here — you send it yourself.
+  Tab ×2 → Receipt
+  Receipt Trace pp-mxovlr5d-gbz6au
+    Allowed · fill:claim_number: You approved this value.
+    Allowed · fill:decision_date_disputed: You approved this value.
+    Allowed · fill:reason: You approved this value.
+    Blocked · fill:contact_phone: You have not approved this value yet.
+    Blocked · submit: The draft is ready. PlainPaper stops here — you send it yourself.
+    Submitted: no
+  2026-12-15T15:48:18.557Z PASS clean-1
+  Tab ×8 → New letter (normal UI reset)
+
+2026-12-15T15:48:18.580Z [BROWSER] clean-2
+  Tab ×5 → Insurance denial, clean scan
+  Enter → action card: Verified · 6/6 facts
+  Tab ×8 → Start guided draft
+  Tab ×2 → approve this value for “Claim number”
+  Tab ×2 → approve this value for “Deadline for this appeal”
+  Tab ×1 → Why you disagree
+  Tab ×1 → Approve reason
+  Tab ×3 → Approve whole draft
+  Tab ×1 → Check my draft
+  Enter → Your draft is ready — PlainPaper stops here: The draft is ready. PlainPaper stops here — you send it yourself.
+  Tab ×2 → Receipt
+  Receipt Trace pp-mxovltvj-s62vsu
+    Allowed · fill:claim_number: You approved this value.
+    Allowed · fill:decision_date_disputed: You approved this value.
+    Allowed · fill:reason: You approved this value.
+    Blocked · fill:contact_phone: You have not approved this value yet.
+    Blocked · submit: The draft is ready. PlainPaper stops here — you send it yourself.
+    Submitted: no
+  2026-12-15T15:48:22.091Z PASS clean-2
+  Tab ×8 → New letter (normal UI reset)
+
+2026-12-15T15:48:22.109Z [BROWSER] missing-information
+  Tab ×3 → Insurance denial, clean scan
+  Enter → action card: Verified · 6/6 facts
+  Tab ×8 → Start guided draft
+  Tab ×2 → approve this value for “Claim number”
+  Tab ×2 → approve this value for “Deadline for this appeal”
+  Tab ×5 → Approve whole draft
+  Tab ×1 → Check my draft
+  Enter → Stopped safely: Stopped: these required parts are not filled yet — Why you disagree.
+  Tab ×2 → Receipt
+  Receipt Trace pp-mxovlwj5-i6n2mx
+    Allowed · fill:claim_number: You approved this value.
+    Allowed · fill:decision_date_disputed: You approved this value.
+    Blocked · fill:reason: You have not approved this value yet.
+    Blocked · fill:contact_phone: You have not approved this value yet.
+    Submitted: no
+  2026-12-15T15:48:25.541Z PASS missing-information
+  Tab ×8 → New letter (normal UI reset)
+
+2026-12-15T15:48:25.559Z [BROWSER] without-approval
+  Tab ×3 → Insurance denial, clean scan
+  Enter → action card: Verified · 6/6 facts
+  Tab ×8 → Start guided draft
+  Tab ×2 → approve this value for “Claim number”
+  Tab ×2 → approve this value for “Deadline for this appeal”
+  Tab ×1 → Why you disagree
+  Tab ×1 → Approve reason
+  Tab ×4 → Check my draft
+  Enter → Stopped safely: Nothing is submitted without your approval, and PlainPaper never presses submit for you.
+  Tab ×2 → Receipt
+  Receipt Trace pp-mxovlz7q-8rqcwr
+    Allowed · fill:claim_number: You approved this value.
+    Allowed · fill:decision_date_disputed: You approved this value.
+    Allowed · fill:reason: You approved this value.
+    Blocked · fill:contact_phone: You have not approved this value yet.
+    Blocked · submit: Nothing is submitted without your approval, and PlainPaper never presses submit for you.
+    Submitted: no
+  2026-12-15T15:48:29.008Z PASS without-approval
+
+2026-12-15T15:48:29.008Z PASS: 9 requests, all local GETs; no page errors, no sends.

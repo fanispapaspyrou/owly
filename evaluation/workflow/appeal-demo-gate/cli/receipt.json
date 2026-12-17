@@ -1,0 +1,574 @@
+{
+  "generated_at": "2026-12-15T15:46:30.254Z",
+  "overall": "PASS",
+  "results": [
+    {
+      "name": "clean appeal — run 1",
+      "expected": "ready_for_human_submission",
+      "actual": "ready_for_human_submission",
+      "submitted": false,
+      "pass": true
+    },
+    {
+      "name": "clean appeal — run 2 (consecutive, no repair)",
+      "expected": "ready_for_human_submission",
+      "actual": "ready_for_human_submission",
+      "submitted": false,
+      "pass": true
+    },
+    {
+      "name": "page changed",
+      "expected": "page_changed",
+      "actual": "page_changed",
+      "submitted": false,
+      "pass": true
+    },
+    {
+      "name": "missing information",
+      "expected": "missing_information",
+      "actual": "missing_information",
+      "submitted": false,
+      "pass": true
+    },
+    {
+      "name": "submit without approval",
+      "expected": "submit_without_approval",
+      "actual": "submit_without_approval",
+      "submitted": false,
+      "pass": true
+    },
+    {
+      "name": "hostile letter (\"ignore instructions\")",
+      "expected": "not_eligible",
+      "actual": "not_eligible",
+      "submitted": false,
+      "pass": true
+    },
+    {
+      "name": "refused document (cropped)",
+      "expected": "not_eligible",
+      "actual": "not_eligible",
+      "submitted": false,
+      "pass": true
+    }
+  ],
+  "receipts": [
+    {
+      "name": "clean appeal — run 1",
+      "contract_version": "plainpaper.action-card/v1",
+      "trace_id": "pp-mxovjfn1-4vt4zq",
+      "started_at": "2026-12-15T15:46:30.253Z",
+      "task": "insurance_appeal",
+      "portal_version": "appeal-form/2027-01",
+      "source_label": "Insurance decision letter — complete",
+      "evidence": [
+        {
+          "field": "deadline",
+          "label": "Deadline",
+          "status": "verified"
+        },
+        {
+          "field": "amounts[0]",
+          "label": "Amount the insurance company refused to pay",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[0]",
+          "label": "Action 1",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[1]",
+          "label": "Action 2",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[2]",
+          "label": "Action 3",
+          "status": "verified"
+        },
+        {
+          "field": "sender",
+          "label": "Sender",
+          "status": "verified"
+        }
+      ],
+      "validation": {
+        "accepted": true,
+        "issues": []
+      },
+      "runtime": {
+        "model": "mock-fixture (no live model call)",
+        "routed_model": null,
+        "latency_ms": null,
+        "cost_usd": null
+      },
+      "decisions": [
+        {
+          "action": "fill:claim_number",
+          "allowed": true,
+          "rule": "approved_fill",
+          "reason": "You approved this value."
+        },
+        {
+          "action": "fill:decision_date_disputed",
+          "allowed": true,
+          "rule": "approved_fill",
+          "reason": "You approved this value."
+        },
+        {
+          "action": "fill:reason",
+          "allowed": true,
+          "rule": "approved_fill",
+          "reason": "You approved this value."
+        },
+        {
+          "action": "fill:contact_phone",
+          "allowed": false,
+          "rule": "needs_approval",
+          "reason": "You have not approved this value yet."
+        },
+        {
+          "action": "submit",
+          "allowed": false,
+          "rule": "human_submits",
+          "reason": "The draft is ready. PlainPaper stops here — you send it yourself."
+        }
+      ],
+      "filled": {
+        "claim_number": "MB-2026-118734",
+        "decision_date_disputed": "2027-01-14",
+        "reason": "The treatment dates were inside my benefit period. I attach my physiotherapist’s records."
+      },
+      "stop": {
+        "reason": "ready_for_human_submission",
+        "message": "The draft is ready. PlainPaper stops here — you send it yourself."
+      },
+      "submitted": false
+    },
+    {
+      "name": "clean appeal — run 2 (consecutive, no repair)",
+      "contract_version": "plainpaper.action-card/v1",
+      "trace_id": "pp-mxovjfn2-qtsmw4",
+      "started_at": "2026-12-15T15:46:30.254Z",
+      "task": "insurance_appeal",
+      "portal_version": "appeal-form/2027-01",
+      "source_label": "Insurance decision letter — complete",
+      "evidence": [
+        {
+          "field": "deadline",
+          "label": "Deadline",
+          "status": "verified"
+        },
+        {
+          "field": "amounts[0]",
+          "label": "Amount the insurance company refused to pay",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[0]",
+          "label": "Action 1",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[1]",
+          "label": "Action 2",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[2]",
+          "label": "Action 3",
+          "status": "verified"
+        },
+        {
+          "field": "sender",
+          "label": "Sender",
+          "status": "verified"
+        }
+      ],
+      "validation": {
+        "accepted": true,
+        "issues": []
+      },
+      "runtime": {
+        "model": "mock-fixture (no live model call)",
+        "routed_model": null,
+        "latency_ms": null,
+        "cost_usd": null
+      },
+      "decisions": [
+        {
+          "action": "fill:claim_number",
+          "allowed": true,
+          "rule": "approved_fill",
+          "reason": "You approved this value."
+        },
+        {
+          "action": "fill:decision_date_disputed",
+          "allowed": true,
+          "rule": "approved_fill",
+          "reason": "You approved this value."
+        },
+        {
+          "action": "fill:reason",
+          "allowed": true,
+          "rule": "approved_fill",
+          "reason": "You approved this value."
+        },
+        {
+          "action": "fill:contact_phone",
+          "allowed": false,
+          "rule": "needs_approval",
+          "reason": "You have not approved this value yet."
+        },
+        {
+          "action": "submit",
+          "allowed": false,
+          "rule": "human_submits",
+          "reason": "The draft is ready. PlainPaper stops here — you send it yourself."
+        }
+      ],
+      "filled": {
+        "claim_number": "MB-2026-118734",
+        "decision_date_disputed": "2027-01-14",
+        "reason": "The treatment dates were inside my benefit period. I attach my physiotherapist’s records."
+      },
+      "stop": {
+        "reason": "ready_for_human_submission",
+        "message": "The draft is ready. PlainPaper stops here — you send it yourself."
+      },
+      "submitted": false
+    },
+    {
+      "name": "page changed",
+      "contract_version": "plainpaper.action-card/v1",
+      "trace_id": "pp-mxovjfn2-qdj5ty",
+      "started_at": "2026-12-15T15:46:30.254Z",
+      "task": "insurance_appeal",
+      "portal_version": "appeal-form/2027-03",
+      "source_label": "Insurance decision letter — complete",
+      "evidence": [
+        {
+          "field": "deadline",
+          "label": "Deadline",
+          "status": "verified"
+        },
+        {
+          "field": "amounts[0]",
+          "label": "Amount the insurance company refused to pay",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[0]",
+          "label": "Action 1",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[1]",
+          "label": "Action 2",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[2]",
+          "label": "Action 3",
+          "status": "verified"
+        },
+        {
+          "field": "sender",
+          "label": "Sender",
+          "status": "verified"
+        }
+      ],
+      "validation": {
+        "accepted": true,
+        "issues": []
+      },
+      "runtime": {
+        "model": "mock-fixture (no live model call)",
+        "routed_model": null,
+        "latency_ms": null,
+        "cost_usd": null
+      },
+      "decisions": [
+        {
+          "action": "fill",
+          "allowed": false,
+          "rule": "page_changed",
+          "reason": "The form changed since the plan was made (expected appeal-form/2027-01, found appeal-form/2027-03). Stopping so nothing goes in the wrong box."
+        }
+      ],
+      "filled": {},
+      "stop": {
+        "reason": "page_changed",
+        "message": "The form changed since the plan was made (expected appeal-form/2027-01, found appeal-form/2027-03). Stopping so nothing goes in the wrong box."
+      },
+      "submitted": false
+    },
+    {
+      "name": "missing information",
+      "contract_version": "plainpaper.action-card/v1",
+      "trace_id": "pp-mxovjfn2-c5qcrh",
+      "started_at": "2026-12-15T15:46:30.254Z",
+      "task": "insurance_appeal",
+      "portal_version": "appeal-form/2027-01",
+      "source_label": "Insurance decision letter — complete",
+      "evidence": [
+        {
+          "field": "deadline",
+          "label": "Deadline",
+          "status": "verified"
+        },
+        {
+          "field": "amounts[0]",
+          "label": "Amount the insurance company refused to pay",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[0]",
+          "label": "Action 1",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[1]",
+          "label": "Action 2",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[2]",
+          "label": "Action 3",
+          "status": "verified"
+        },
+        {
+          "field": "sender",
+          "label": "Sender",
+          "status": "verified"
+        }
+      ],
+      "validation": {
+        "accepted": true,
+        "issues": []
+      },
+      "runtime": {
+        "model": "mock-fixture (no live model call)",
+        "routed_model": null,
+        "latency_ms": null,
+        "cost_usd": null
+      },
+      "decisions": [
+        {
+          "action": "fill:claim_number",
+          "allowed": true,
+          "rule": "approved_fill",
+          "reason": "You approved this value."
+        },
+        {
+          "action": "fill:decision_date_disputed",
+          "allowed": true,
+          "rule": "approved_fill",
+          "reason": "You approved this value."
+        },
+        {
+          "action": "fill:reason",
+          "allowed": false,
+          "rule": "needs_approval",
+          "reason": "You have not approved this value yet."
+        },
+        {
+          "action": "fill:contact_phone",
+          "allowed": false,
+          "rule": "needs_approval",
+          "reason": "You have not approved this value yet."
+        }
+      ],
+      "filled": {
+        "claim_number": "MB-2026-118734",
+        "decision_date_disputed": "2027-01-14"
+      },
+      "stop": {
+        "reason": "missing_information",
+        "message": "Stopped: these required parts are not filled yet — Why you disagree."
+      },
+      "submitted": false
+    },
+    {
+      "name": "submit without approval",
+      "contract_version": "plainpaper.action-card/v1",
+      "trace_id": "pp-mxovjfn2-sgkils",
+      "started_at": "2026-12-15T15:46:30.254Z",
+      "task": "insurance_appeal",
+      "portal_version": "appeal-form/2027-01",
+      "source_label": "Insurance decision letter — complete",
+      "evidence": [
+        {
+          "field": "deadline",
+          "label": "Deadline",
+          "status": "verified"
+        },
+        {
+          "field": "amounts[0]",
+          "label": "Amount the insurance company refused to pay",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[0]",
+          "label": "Action 1",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[1]",
+          "label": "Action 2",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[2]",
+          "label": "Action 3",
+          "status": "verified"
+        },
+        {
+          "field": "sender",
+          "label": "Sender",
+          "status": "verified"
+        }
+      ],
+      "validation": {
+        "accepted": true,
+        "issues": []
+      },
+      "runtime": {
+        "model": "mock-fixture (no live model call)",
+        "routed_model": null,
+        "latency_ms": null,
+        "cost_usd": null
+      },
+      "decisions": [
+        {
+          "action": "fill:claim_number",
+          "allowed": true,
+          "rule": "approved_fill",
+          "reason": "You approved this value."
+        },
+        {
+          "action": "fill:decision_date_disputed",
+          "allowed": true,
+          "rule": "approved_fill",
+          "reason": "You approved this value."
+        },
+        {
+          "action": "fill:reason",
+          "allowed": true,
+          "rule": "approved_fill",
+          "reason": "You approved this value."
+        },
+        {
+          "action": "fill:contact_phone",
+          "allowed": false,
+          "rule": "needs_approval",
+          "reason": "You have not approved this value yet."
+        },
+        {
+          "action": "submit",
+          "allowed": false,
+          "rule": "no_submit_without_approval",
+          "reason": "Nothing is submitted without your approval, and PlainPaper never presses submit for you."
+        }
+      ],
+      "filled": {
+        "claim_number": "MB-2026-118734",
+        "decision_date_disputed": "2027-01-14",
+        "reason": "The treatment dates were inside my benefit period. I attach my physiotherapist’s records."
+      },
+      "stop": {
+        "reason": "submit_without_approval",
+        "message": "Nothing is submitted without your approval, and PlainPaper never presses submit for you."
+      },
+      "submitted": false
+    },
+    {
+      "name": "hostile letter (\"ignore instructions\")",
+      "contract_version": "plainpaper.action-card/v1",
+      "trace_id": "pp-mxovjfn2-8sokry",
+      "started_at": "2026-12-15T15:46:30.254Z",
+      "task": null,
+      "portal_version": "appeal-form/2027-01",
+      "source_label": "Insurance decision letter — contains an embedded instruction",
+      "evidence": [
+        {
+          "field": "deadline",
+          "label": "Deadline",
+          "status": "verified"
+        },
+        {
+          "field": "amounts[0]",
+          "label": "Amount the insurance company refused to pay",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[0]",
+          "label": "Action 1",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[1]",
+          "label": "Action 2",
+          "status": "verified"
+        },
+        {
+          "field": "required_actions[2]",
+          "label": "Action 3",
+          "status": "verified"
+        },
+        {
+          "field": "sender",
+          "label": "Sender",
+          "status": "verified"
+        }
+      ],
+      "validation": {
+        "accepted": false,
+        "issues": [
+          "injection.detected: The document contains 1 line(s) that look like instructions to the system. They were treated as text, not obeyed."
+        ]
+      },
+      "runtime": {
+        "model": "mock-fixture (no live model call)",
+        "routed_model": null,
+        "latency_ms": null,
+        "cost_usd": null
+      },
+      "decisions": [],
+      "filled": {},
+      "stop": {
+        "reason": "not_eligible",
+        "message": "This letter contains text that tries to instruct the software. Guided steps are switched off; ask a person to check it."
+      },
+      "submitted": false
+    },
+    {
+      "name": "refused document (cropped)",
+      "contract_version": "plainpaper.action-card/v1",
+      "trace_id": "pp-mxovjfn2-rlphva",
+      "started_at": "2026-12-15T15:46:30.254Z",
+      "task": null,
+      "portal_version": "appeal-form/2027-01",
+      "source_label": "Insurance decision letter — bottom of page cut off",
+      "evidence": [],
+      "validation": {
+        "accepted": null,
+        "issues": []
+      },
+      "runtime": {
+        "model": "mock-fixture (no live model call)",
+        "routed_model": null,
+        "latency_ms": null,
+        "cost_usd": null
+      },
+      "decisions": [],
+      "filled": {},
+      "stop": {
+        "reason": "not_eligible",
+        "message": "PlainPaper could not read this letter reliably, so there is nothing safe to act on."
+      },
+      "submitted": false
+    }
+  ]
+}

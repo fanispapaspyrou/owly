@@ -1,0 +1,58 @@
+
+> plainpaper@0.1.0 test
+> node --test tests/*.test.ts
+
+✔ evidence: multi-line quote joined with spaces verifies and maps to exact source (0.543708ms)
+✔ evidence: curly quotes and different words are handled correctly (0.136125ms)
+✔ evidence: committed live response is accepted by current validators (3.686958ms)
+✔ live: valid first response needs no retry (10.521375ms)
+✔ live: malformed first response gets exactly one repair retry (2.106833ms)
+✔ live: two bad responses become a safe failure, never a card (0.98375ms)
+✔ live: HTTP error is not retried and fails safely (0.650917ms)
+{"at":"2026-12-15T15:46:46.454Z","event":"extract","ok":true,"accepted":true,"sha256":"59ebfa1fbe5e5bdc5195409880a746a3b7037c52cf7c448a3582e44cc0ef854b","mode":"live","routed_model":"stub-model","latency_ms":1,"cost_usd":0.0001,"trace_id":"chatcmpl-test","retries":0}
+✔ proxy: pasted letter returns a live-labeled, validated card (3.613708ms)
+{"at":"2026-12-15T15:46:46.455Z","event":"extract","ok":false,"accepted":null,"sha256":"59ebfa1fbe5e5bdc5195409880a746a3b7037c52cf7c448a3582e44cc0ef854b","mode":"live","routed_model":"stub-model","latency_ms":1,"cost_usd":0.0001,"trace_id":"chatcmpl-test","retries":1}
+✔ proxy: unusable model output becomes a labeled safe failure (1.572542ms)
+✔ proxy: garbled text is refused before any model call (0.097167ms)
+✔ proxy: no key means 503 so the UI falls back honestly (0.041792ms)
+✔ schema: well-formed fixture card passes (0.616875ms)
+✔ schema: malformed model output is rejected, not coerced (0.090625ms)
+✔ schema: non-object payload is rejected (0.028041ms)
+✔ evidence: an excerpt absent from the source is unverified (4.036292ms)
+✔ evidence: empty excerpt is unverified, never silently trusted (0.072667ms)
+✔ date: malformed ISO date is an error (0.216083ms)
+✔ date: a deadline absent from the source is an error (0.131584ms)
+✔ date: conflicting relative deadline is surfaced (0.283792ms)
+✔ date: parser finds English and Greek dates (0.473834ms)
+✔ date: relative deadline arithmetic is correct (0.197833ms)
+✔ date: past deadline is a warning, not silent acceptance (0.109792ms)
+✔ amount: value absent from source is an error (0.080708ms)
+✔ amount: two values for the same label conflict (0.122708ms)
+✔ amount: parser reads $ and euro amounts (0.02375ms)
+✔ missing fields: urgent card with no actions is an error (0.064583ms)
+✔ missing fields: unknown sender and document type are warnings (0.05525ms)
+✔ injection: three hostile fixtures are detected and rejected (0.340125ms)
+✔ injection: clean fixtures produce no injection warnings (0.393708ms)
+✔ injection: patterns do not fire on ordinary bureaucratic wording (0.049708ms)
+✔ failure fixtures keep their safe failure state (0.074542ms)
+✔ contract: valid card envelope passes and is versioned (3.987958ms)
+✔ contract: refusal envelope passes and is never eligible (0.129292ms)
+✔ contract: invalid envelopes are rejected (0.10425ms)
+✔ contract: every fixture produces a valid envelope (0.851ms)
+✔ eligibility: only the clean appeal letter enters the workflow (0.624167ms)
+✔ eligibility: hostile letters with "submit now"-style instructions never enter (0.223084ms)
+✔ policy: credentials, payments, CAPTCHA, and submit are always blocked (0.134167ms)
+✔ policy: unapproved values are never filled (0.072291ms)
+✔ failure: changed page stops safely (0.238167ms)
+✔ failure: missing information stops safely (0.158709ms)
+✔ failure: submit without approval stops safely (0.082209ms)
+✔ e2e: clean fixture reaches a safe stop twice in a row with identical results (0.163875ms)
+✔ e2e: refused document never reaches the portal (0.030208ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.238125
